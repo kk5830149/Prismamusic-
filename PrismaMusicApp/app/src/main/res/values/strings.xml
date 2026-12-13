@@ -1,0 +1,19 @@
+<resources>
+    <string name="app_name">Prisma Music</string>
+    <string name="header_title">Prisma Music</string>
+    <string name="cd_import_audio">Import audio from device</string>
+    <string name="cd_equalizer">Audio visualizer</string>
+    <string name="cd_previous_track">Previous track</string>
+    <string name="cd_next_track">Next track</string>
+    <string name="cd_play">Play</string>
+    <string name="cd_pause">Pause</string>
+    <string name="cd_shuffle">Toggle shuffle</string>
+    <string name="cd_repeat">Cycle repeat mode</string>
+    <string name="cd_remove_track">Remove imported track</string>
+    <string name="cd_album_art">Album artwork</string>
+    <string name="notification_channel_playback">Music Playback</string>
+    <string name="notification_channel_playback_desc">Active playback controls for Origin Island and lock screen</string>
+    <string name="cd_expand_player">Expand now playing to full screen</string>
+    <string name="cd_collapse_player">Collapse full screen player</string>
+    <string name="now_playing_label">Now Playing</string>
+</resources>
