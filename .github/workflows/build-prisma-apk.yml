@@ -1,0 +1,60 @@
+name: Build Prisma Music APK
+
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  PROJECT_DIR: PrismaMusicApp
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the project folder
+        run: |
+          ls -la
+          ls -la "$PROJECT_DIR"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Get the Android SDK pieces
+        run: |
+          yes | sdkmanager --licenses > /dev/null || true
+          sdkmanager "platforms;android-35" "build-tools;34.0.0" || true
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+
+      - name: Build debug APK
+        run: |
+          cd "$PROJECT_DIR"
+          gradle assembleDebug --stacktrace --console=plain
+
+      - name: Name the APK
+        run: |
+          APK=$(find "$PROJECT_DIR/app/build/outputs/apk/debug" -name "*.apk" | head -1)
+          cp "$APK" PrismaMusicApp.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PrismaMusicApp-APK
+          path: PrismaMusicApp.apk
+
+      - name: Publish to Releases (easy download on phone)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: prisma-${{ github.run_number }}
+          name: Prisma Music build ${{ github.run_number }}
+          files: PrismaMusicApp.apk
